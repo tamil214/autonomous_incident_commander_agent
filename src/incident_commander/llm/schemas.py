@@ -31,6 +31,26 @@ class TicketSummary(BaseModel):
         return value
 
 
+class IncidentTriage(BaseModel):
+    """Structured incident triage produced by the LLM or fallback rules."""
+
+    severity: Literal["low", "medium", "high", "critical"]
+    category: str = Field(min_length=1, max_length=50)
+    entities: list[str] = Field(default_factory=list, max_length=20)
+    runbook_ids: list[str] = Field(default_factory=list, max_length=10)
+    remediation: list[str] = Field(default_factory=list, max_length=10)
+    approval_required: bool = False
+    summary: str = Field(min_length=1, max_length=500)
+
+    @field_validator("category", "summary")
+    @classmethod
+    def _reject_blank(cls, value: str) -> str:
+        if not value.strip():
+            msg = "value must not be blank"
+            raise ValueError(msg)
+        return value
+
+
 @dataclass(frozen=True)
 class LLMUsage:
     """Token usage reported by a provider."""

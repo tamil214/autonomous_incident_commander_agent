@@ -1,7 +1,7 @@
 """Tests for the CB-01 incident domain report."""
 
 from incident_commander.domain import build_report
-from incident_commander.models import Corpus, Document, Ticket
+from incident_commander.models import Corpus, Document, Ticket, TicketPriority
 
 
 def test_build_report_summarizes_corpus() -> None:
@@ -25,14 +25,14 @@ def test_build_report_summarizes_corpus() -> None:
                 id="T1",
                 title="VPN drops",
                 requester="a@b.c",
-                priority="high",
+                priority=TicketPriority.HIGH,
                 description="certificate expired",
             ),
             Ticket(
                 id="T2",
                 title="Invoice question",
                 requester="c@d.e",
-                priority="low",
+                priority=TicketPriority.LOW,
                 description="billing",
             ),
         ],

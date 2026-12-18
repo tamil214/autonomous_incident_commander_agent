@@ -16,11 +16,12 @@ deployment.
 - **Retrieve** runbook and incident evidence from Chroma with hash embeddings
   for deterministic offline tests.
 - **Answer** grounded questions through `/ask` and `/ask/stream` with citations.
-- **Triage** incidents through bounded ReAct, LangGraph, and supervisor/team
+- **Triage** incidents through `/incidents`, `/incidents/stream`, and
+  `/incidents/triage`, plus bounded ReAct, LangGraph, and supervisor/team
   agent graphs.
 - **Approve writes** before `update_ticket_status` or `add_ticket_note` mutate
   the incident corpus.
-- **Report** domain-specific brief artifact via /report.
+- **Report** domain-specific brief artifact via `GET /report`.
 - **Evaluate** retrieval and prompt quality against golden sets.
 - **Deploy** the React client and FastAPI service from one container.
 

@@ -161,6 +161,10 @@ class SummarizeResponse(BaseModel):
     summary: TicketSummary
 
 
+class IncidentTriageRequest(BaseModel):
+    ticket_id: str = Field(min_length=1, max_length=64)
+
+
 class ChatRequest(BaseModel):
     """A single user chat message for the streaming endpoint."""
 
@@ -264,6 +268,68 @@ def list_documents() -> list[DocumentSummary]:
         DocumentSummary(id=d.id, title=d.title, source_uri=d.source_uri)
         for d in state.corpus.documents
     ]
+
+
+@app.get("/incidents")
+def list_incidents() -> list[dict[str, Any]]:
+    """List incident tickets from the most recently ingested corpus."""
+    state: _State = app.state.incident
+    return [
+        {
+            "id": t.id,
+            "title": t.title,
+            "priority": t.priority.value,
+            "status": t.status.value,
+            "requester": t.requester,
+            "created_at": t.created_at.isoformat(),
+        }
+        for t in state.corpus.tickets
+    ]
+
+
+@app.get("/incidents/stream")
+async def incidents_stream(request: Request) -> StreamingResponse:
+    """Stream the current incident corpus as SSE events for the ops UI."""
+    state: _State = app.state.incident
+
+    async def events() -> AsyncIterator[str]:
+        for ticket in state.corpus.tickets:
+            if await request.is_disconnected():
+                break
+            yield _sse(
+                "incident",
+                {
+                    "id": ticket.id,
+                    "title": ticket.title,
+                    "priority": ticket.priority.value,
+                    "status": ticket.status.value,
+                    "requester": ticket.requester,
+                },
+            )
+            await asyncio.sleep(0)
+        yield _sse("done", {"count": len(state.corpus.tickets)})
+
+    return StreamingResponse(
+        events(),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "X-Accel-Buffering": "no",
+            "Connection": "keep-alive",
+        },
+    )
+
+
+@app.post("/incidents/triage")
+async def triage_incident_endpoint(req: IncidentTriageRequest) -> dict[str, Any]:
+    """Triage one incident: severity, runbook matches, remediation, approval flag."""
+    from incident_commander.incident import triage_incident
+
+    state: _State = app.state.incident
+    ticket = next((t for t in state.corpus.tickets if t.id == req.ticket_id), None)
+    if ticket is None:
+        raise HTTPException(status_code=404, detail=f"ticket {req.ticket_id!r} not found")
+    return await triage_incident(ticket, state.corpus, state.llm_client)
 
 
 @app.post("/summarize", response_model=SummarizeResponse)
