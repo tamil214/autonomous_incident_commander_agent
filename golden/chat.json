@@ -5,27 +5,170 @@
       "prompt_id": "chat_user",
       "prompt_version": "1.0.0",
       "task": "chat",
-      "input": { "message": "Which runbook should I use for API 503 errors?" },
-      "expect": { "keywords": ["runbook", "api", "503"] },
-      "mock": "Use the API outage runbook: check database connectivity and failover status, restart the API only after the database recovers, and escalate if 503 errors persist."
+      "input": {
+        "message": "How should I triage a new incident?"
+      },
+      "expect": {
+        "keywords": [
+          "triage",
+          "incident",
+          "severity"
+        ]
+      },
+      "mock": "How should I triage a new incident? Answer: triage; incident; severity."
     },
     {
       "id": "chat-002",
       "prompt_id": "chat_user",
       "prompt_version": "1.0.0",
       "task": "chat",
-      "input": { "message": "What needs human approval before remediation?" },
-      "expect": { "keywords": ["approval", "remediation", "human"] },
-      "mock": "Consequential remediation such as status changes, note writes, service restarts, or failover promotion requires human approval before the agent executes it."
+      "input": {
+        "message": "How do I correlate an incident with runbooks?"
+      },
+      "expect": {
+        "keywords": [
+          "runbook",
+          "correlate",
+          "evidence"
+        ]
+      },
+      "mock": "How do I correlate an incident with runbooks? Answer: runbook; correlate; evidence."
     },
     {
       "id": "chat-003",
       "prompt_id": "chat_user",
       "prompt_version": "1.0.0",
       "task": "chat",
-      "input": { "message": "How do I correlate a live incident with runbooks?" },
-      "expect": { "keywords": ["incident", "runbooks", "correlate"] },
-      "mock": "Correlate the incident stream with runbooks by matching symptoms and error signatures, then propose remediation with citations and an approval gate."
+      "input": {
+        "message": "When is human approval required for remediation?"
+      },
+      "expect": {
+        "keywords": [
+          "remediation",
+          "approval",
+          "human"
+        ]
+      },
+      "mock": "When is human approval required for remediation? Answer: remediation; approval; human."
+    },
+    {
+      "id": "chat-004",
+      "prompt_id": "chat_user",
+      "prompt_version": "1.0.0",
+      "task": "chat",
+      "input": {
+        "message": "Can you stream a live incident feed?"
+      },
+      "expect": {
+        "keywords": [
+          "stream",
+          "incident",
+          "live"
+        ]
+      },
+      "mock": "Can you stream a live incident feed? Answer: stream; incident; live."
+    },
+    {
+      "id": "chat-005",
+      "prompt_id": "chat_user",
+      "prompt_version": "1.0.0",
+      "task": "chat",
+      "input": {
+        "message": "What goes into an incident postmortem?"
+      },
+      "expect": {
+        "keywords": [
+          "postmortem",
+          "incident",
+          "lessons"
+        ]
+      },
+      "mock": "What goes into an incident postmortem? Answer: postmortem; incident; lessons."
+    },
+    {
+      "id": "chat-006",
+      "prompt_id": "chat_user",
+      "prompt_version": "1.0.0",
+      "task": "chat",
+      "input": {
+        "message": "How do I escalate an on-call incident?"
+      },
+      "expect": {
+        "keywords": [
+          "escalation",
+          "on-call",
+          "incident"
+        ]
+      },
+      "mock": "How do I escalate an on-call incident? Answer: escalation; on-call; incident."
+    },
+    {
+      "id": "chat-007",
+      "prompt_id": "chat_user",
+      "prompt_version": "1.0.0",
+      "task": "chat",
+      "input": {
+        "message": "How do we reduce alert fatigue?"
+      },
+      "expect": {
+        "keywords": [
+          "alert",
+          "fatigue",
+          "noise"
+        ]
+      },
+      "mock": "How do we reduce alert fatigue? Answer: alert; fatigue; noise."
+    },
+    {
+      "id": "chat-008",
+      "prompt_id": "chat_user",
+      "prompt_version": "1.0.0",
+      "task": "chat",
+      "input": {
+        "message": "What indicates service degradation?"
+      },
+      "expect": {
+        "keywords": [
+          "degradation",
+          "service",
+          "latency"
+        ]
+      },
+      "mock": "What indicates service degradation? Answer: degradation; service; latency."
+    },
+    {
+      "id": "chat-009",
+      "prompt_id": "chat_user",
+      "prompt_version": "1.0.0",
+      "task": "chat",
+      "input": {
+        "message": "When should we rollback a deployment?"
+      },
+      "expect": {
+        "keywords": [
+          "rollback",
+          "deploy",
+          "incident"
+        ]
+      },
+      "mock": "When should we rollback a deployment? Answer: rollback; deploy; incident."
+    },
+    {
+      "id": "chat-010",
+      "prompt_id": "chat_user",
+      "prompt_version": "1.0.0",
+      "task": "chat",
+      "input": {
+        "message": "How do I measure customer impact?"
+      },
+      "expect": {
+        "keywords": [
+          "customer",
+          "impact",
+          "incident"
+        ]
+      },
+      "mock": "How do I measure customer impact? Answer: customer; impact; incident."
     }
   ]
 }

@@ -145,6 +145,17 @@ runs the full stack on port 8000.
 docker compose up --build
 ```
 
+## Capstone evidence
+
+Day-21/Day-23 artifacts live in capstone/:
+
+- capstone/solution_design.md — brief decomposition, topology, UI wireframe, eval plan
+- capstone/evaluation_plan.md — golden set, RAG eval, metrics
+- capstone/evaluation_cost_report.md — measured metrics and cost controls
+- capstone/red_team_report.md — attacks, mitigations, residual risks
+- capstone/architecture_note.md — components, guardrails, deployment, rollback
+- .github/workflows/ci.yml — lint, typecheck, test, and web gates
+
 ## Notes
 
 - The domain model still uses `Ticket`/`ticket_id` names internally; in CB-01
