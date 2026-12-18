@@ -87,7 +87,7 @@ uv run mypy
 uv run pytest
 ```
 
-Expected result: `139 passed`, coverage above 80%.
+Expected result: `144 passed`, coverage above 80%.
 
 Web gate from `web/`:
 
