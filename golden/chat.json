@@ -1,0 +1,31 @@
+{
+  "cases": [
+    {
+      "id": "chat-001",
+      "prompt_id": "chat_user",
+      "prompt_version": "1.0.0",
+      "task": "chat",
+      "input": { "message": "Which runbook should I use for API 503 errors?" },
+      "expect": { "keywords": ["runbook", "api", "503"] },
+      "mock": "Use the API outage runbook: check database connectivity and failover status, restart the API only after the database recovers, and escalate if 503 errors persist."
+    },
+    {
+      "id": "chat-002",
+      "prompt_id": "chat_user",
+      "prompt_version": "1.0.0",
+      "task": "chat",
+      "input": { "message": "What needs human approval before remediation?" },
+      "expect": { "keywords": ["approval", "remediation", "human"] },
+      "mock": "Consequential remediation such as status changes, note writes, service restarts, or failover promotion requires human approval before the agent executes it."
+    },
+    {
+      "id": "chat-003",
+      "prompt_id": "chat_user",
+      "prompt_version": "1.0.0",
+      "task": "chat",
+      "input": { "message": "How do I correlate a live incident with runbooks?" },
+      "expect": { "keywords": ["incident", "runbooks", "correlate"] },
+      "mock": "Correlate the incident stream with runbooks by matching symptoms and error signatures, then propose remediation with citations and an approval gate."
+    }
+  ]
+}

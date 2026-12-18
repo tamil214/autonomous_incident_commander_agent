@@ -1,0 +1,16 @@
+# Incident Commander — one-command full-stack deploy.
+# A single service builds the React client and serves it with the FastAPI
+# back end, so `docker compose up` is the whole deployment.
+services:
+  incident:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # Optional overrides — copy .env.example values here or use env_file.
+      INCIDENT_LLM_PROVIDER: ${INCIDENT_LLM_PROVIDER:-openai-compatible}
+      INCIDENT_LLM_BASE_URL: ${INCIDENT_LLM_BASE_URL:-}
+      INCIDENT_LLM_API_KEY: ${INCIDENT_LLM_API_KEY:-}
+      INCIDENT_LLM_MODEL: ${INCIDENT_LLM_MODEL:-gpt-4o-mini}
+      INCIDENT_CORS_ORIGINS: ${INCIDENT_CORS_ORIGINS:-http://localhost:8000}
+    restart: unless-stopped

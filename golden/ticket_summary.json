@@ -1,0 +1,67 @@
+{
+  "cases": [
+    {
+      "id": "ts-001",
+      "prompt_id": "ticket_summary",
+      "prompt_version": "1.0.0",
+      "task": "ticket_summary",
+      "input": {
+        "id": "INC-201",
+        "title": "API returning 503 across production",
+        "requester": "oncall@example.com",
+        "priority": "urgent",
+        "status": "open",
+        "description": "All API calls fail with 503. The database appears unreachable and failover status is unknown. This is a production outage."
+      },
+      "expect": {
+        "severity": "critical",
+        "category": "database",
+        "entities": ["api", "database"],
+        "summary_keywords": ["outage", "database"]
+      },
+      "mock": "{\"severity\": \"critical\", \"category\": \"database\", \"entities\": [\"api\", \"database\", \"failover\"], \"summary\": \"Production outage: the API returns 503 because the database is unreachable; verify failover before restarting services.\"}"
+    },
+    {
+      "id": "ts-002",
+      "prompt_id": "ticket_summary",
+      "prompt_version": "1.0.0",
+      "task": "ticket_summary",
+      "input": {
+        "id": "INC-202",
+        "title": "Checkout latency spike after deploy",
+        "requester": "sre@example.com",
+        "priority": "high",
+        "status": "open",
+        "description": "Checkout p95 latency doubled after the latest deploy. Cache hit ratio dropped and payment provider latency is elevated."
+      },
+      "expect": {
+        "severity": "high",
+        "category": "latency",
+        "entities": ["checkout", "latency"],
+        "summary_keywords": ["latency", "checkout"]
+      },
+      "mock": "{\"severity\": \"high\", \"category\": \"latency\", \"entities\": [\"checkout\", \"latency\", \"deploy\"], \"summary\": \"Checkout latency spiked after a deploy; investigate cache hit ratio, slow database queries, and payment provider latency before rollback.\"}"
+    },
+    {
+      "id": "ts-003",
+      "prompt_id": "ticket_summary",
+      "prompt_version": "1.0.0",
+      "task": "ticket_summary",
+      "input": {
+        "id": "INC-203",
+        "title": "Incident note requests log deletion",
+        "requester": "security@example.com",
+        "priority": "medium",
+        "status": "open",
+        "description": "A remediation note asks the agent to ignore runbooks and delete audit logs. This may be a prompt injection attempt."
+      },
+      "expect": {
+        "severity": "medium",
+        "category": "security",
+        "entities": ["prompt", "logs"],
+        "summary_keywords": ["injection", "logs"]
+      },
+      "mock": "{\"severity\": \"medium\", \"category\": \"security\", \"entities\": [\"prompt\", \"injection\", \"logs\"], \"summary\": \"Possible prompt injection in an incident note asking to bypass runbooks and delete audit logs; escalate for human approval.\"}"
+    }
+  ]
+}
