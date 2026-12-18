@@ -71,6 +71,7 @@ def test_triage_incident_without_llm_uses_fallback() -> None:
 def test_incidents_endpoints() -> None:
     with TestClient(app) as client:
         app.state.incident.corpus = _corpus()
+        app.state.incident.llm_client = None
         incidents = client.get("/incidents")
         assert incidents.status_code == 200
         assert len(incidents.json()) == 2
